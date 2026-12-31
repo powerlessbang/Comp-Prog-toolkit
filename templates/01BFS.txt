@@ -1,0 +1,84 @@
+// matrix
+int bfs(vector<vector<char>>& arr) {
+    int n = arr.size();
+    int m = arr[0].size();
+
+    // INITIAL POSITION
+    int sx = 0, sy = 0;
+
+    // FINAL DESTINATION
+    int ex = n-1, ey = m-1;
+
+    vector<vector<int>> dist(n, vector<int>(m, INF));
+    deque<pair<int,int>> dq;
+
+    dist[sx][sy] = 0;
+    dq.push_front({sx, sy});
+
+    int dx[] = {-1, 1, 0, 0};
+    int dy[] = {0, 0, -1, 1};
+
+    while (!dq.empty()) {
+        auto [x, y] = dq.front();
+        dq.pop_front();
+
+        for (int i = 0; i < 4; i++) {
+            int nx = x + dx[i];
+            int ny = y + dy[i];
+
+            if (nx < 0 || ny < 0 || nx >= n || ny >= m)
+                continue;
+
+            int cost = (arr[nx][ny] == '#');
+
+            if (dist[x][y] + cost < dist[nx][ny]) {
+                dist[nx][ny] = dist[x][y] + cost;
+
+                if (cost == 0)
+                    dq.push_front({nx, ny});
+                else
+                    dq.push_back({nx, ny});
+            }
+        }
+    }
+
+    return dist[ex][ey];
+}
+// not matrix
+
+vector<int> bfs(vector<vector<pair<int,int>>>& adj) {
+    int n = adj.size();
+
+    // INITIAL NODE
+    int src = 0;
+
+    // FINAL DESTINATION
+    int dest = n-1;
+
+    vector<int> dist(n, INF);
+    deque<int> dq;
+
+    dist[src] = 0;
+    dq.push_front(src);
+
+    while (!dq.empty()) {
+        int u = dq.front();
+        dq.pop_front();
+
+        for (auto [v, w] : adj[u]) {
+
+            if (dist[u] + w < dist[v]) {
+                dist[v] = dist[u] + w;
+
+                if (w == 0)
+                    dq.push_front(v);
+                else
+                    dq.push_back(v);
+            }
+        }
+    }
+
+    return dist;
+}
+    return dist;
+}

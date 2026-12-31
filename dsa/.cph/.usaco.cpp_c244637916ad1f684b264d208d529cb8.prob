@@ -1,0 +1,1 @@
+{"name":"Local: usaco","url":"c:\\Users\\darshan\\Desktop\\dsa\\usaco.cpp","tests":[{"id":1794629790911,"input":"7\n3 4 4 4 4 4 4","output":""},{"id":1794746591610,"input":"5\n1 4 5 100 100","output":"41 38 37 58 58"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\darshan\\Desktop\\dsa\\usaco.cpp","group":"local","local":true}

@@ -1,0 +1,1 @@
+{"name":"Local: 3","url":"c:\\Users\\darshan\\Desktop\\dsa\\moostafasheet\\graphs\\3.cpp","tests":[{"id":1797929493571,"input":"7 6\n1 2 10\n2 3 20\n3 4 30\n4 1 40\n4 5 50\n6 7 60","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"c:\\Users\\darshan\\Desktop\\dsa\\moostafasheet\\graphs\\3.cpp","group":"local","local":true}

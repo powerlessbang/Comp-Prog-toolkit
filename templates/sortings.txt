@@ -1,0 +1,8 @@
+// reversing a segemet
+reverse(arr.begin() + l, arr.begin() + r + 1);
+///////////
+  if(is_sorted(arr.begin(),arr.end())){
+        cout<<"yes"<<kk;
+        cout<<1<<" "<<1<<kk;
+        return;
+    }

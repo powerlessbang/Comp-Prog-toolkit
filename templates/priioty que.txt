@@ -1,0 +1,57 @@
+// MAX HEAP (Largest element first)
+priority_queue<int> pq;
+
+// MIN HEAP (Smallest element first)
+priority_queue<int, vector<int>, greater<int>> pq;
+
+// PRIORITY QUEUE WITH PAIRS (Max Heap)
+priority_queue<pair<int,int>> pq;
+
+// PRIORITY QUEUE WITH PAIRS (Min Heap)
+priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
+
+
+// BASIC OPERATIONS
+pq.push(x);       // Insert element
+pq.top();         // Access highest-priority element
+pq.pop();         // Remove highest-priority element
+pq.size();        // Number of elements
+pq.empty();       // Check if empty
+
+
+// EXAMPLE
+priority_queue<int> pq;
+
+pq.push(10);
+pq.push(30);
+pq.push(20);
+
+cout << pq.top(); // 30
+
+pq.pop();         // Removes 30
+
+cout << pq.top(); // 20
+
+
+// PAIR EXAMPLE
+priority_queue<pair<int,int>> p;
+
+p.push({10, 1});
+p.push({20, 2});
+
+auto [a, b] = p.top(); // a = 20, b = 2
+
+
+// TIME COMPLEXITY
+// push()  -> O(log N)
+// pop()   -> O(log N)
+// top()   -> O(1)
+// size()  -> O(1)
+// empty() -> O(1)
+
+
+// REMEMBER:
+// Default = Max Heap
+// No front() or back(), use top()
+// pop() removes but does not return the element.
+// Pairs: sorted by first element, then second element.

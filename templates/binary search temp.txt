@@ -1,0 +1,35 @@
+vector<int> v = {1, 2, 2, 2, 4, 5, 7};
+
+auto it = lower_bound(v.begin(), v.end(), 2);
+
+cout << *it; // 2
+
+
+
+////////
+vector<int> v = {1, 2, 2, 2, 4, 5, 7};
+
+auto it = upper_bound(v.begin(), v.end(), 2);
+
+cout << *it; // 4
+
+
+
+
+int l = lower_bound(v.begin(), v.end(), x) - v.begin();
+
+int r = upper_bound(v.begin(), v.end(), x) - v.begin();
+
+
+auto it = lower_bound(v.begin(), v.end(), 10);
+
+if(it == v.end()) {
+    cout << "Not found";
+}
+
+
+2-d vectorr
+///////////////////////////
+
+set<pair<int, int>> st;
+auto it = st.upper_bound({x, y}); // O(log N)

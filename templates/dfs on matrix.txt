@@ -1,0 +1,43 @@
+int n, m;
+
+int dx[] = {-1, 1, 0, 0, -1, -1, 1, 1};
+int dy[] = {0, 0, -1, 1, -1, 1, -1, 1};
+
+void dfs(int sx, int sy, vector<vector<int>>& a) {
+
+    vector<vector<int>> vis(n, vector<int>(m, 0));
+
+    stack<pair<int,int>> st;
+
+    st.push({sx, sy});
+    vis[sx][sy] = 1;
+
+    while(!st.empty()) {
+
+        auto [x, y] = st.top();
+        st.pop();
+
+        cout << x << " " << y << kk;
+
+        for(int i = 0; i < 8; i++) {
+
+            int nx = x + dx[i];
+            int ny = y + dy[i];
+
+            // Check boundaries
+            if(nx < 0 || ny < 0 || nx >= n || ny >= m)
+                continue;
+
+            // Check visited
+            if(vis[nx][ny])
+                continue;
+
+            // Check blocked cells
+            if(a[nx][ny] == 0)
+                continue;
+
+            vis[nx][ny] = 1;
+            st.push({nx, ny});
+        }
+    }
+}

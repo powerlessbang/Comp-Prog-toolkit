@@ -1,0 +1,23 @@
+queue<int> q;
+
+// Insert elements
+q.push(10);
+q.push(20);
+q.push(30);
+
+// Access front
+cout << q.front() << '\n'; // 10
+
+// Access back
+cout << q.back() << '\n'; // 30
+
+// Remove front element
+q.pop();
+
+cout << q.front() << '\n'; // 20
+
+// Size
+cout << q.size() << '\n'; // 2
+
+// Check empty
+cout << q.empty() << '\n'; // 0

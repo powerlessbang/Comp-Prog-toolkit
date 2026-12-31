@@ -1,0 +1,28 @@
+auto it = lower_bound(st.begin(), st.end(), pair<int, int>{x, y});
+int count_strictly_less = it - st.begin();
+
+
+auto it = upper_bound(st.begin(), st.end(), pair<int, int>{x, y});
+int count_less_or_equal = it - st.begin();
+
+///////////////
+int main() {
+    vector<pair<int,int>> arr = {{1,2}, {1,5}, {2,3}, {2,5}, {3,1}};
+
+    int x = 2, y = 3;
+
+    // First pair >= {x,y}
+    auto l = lower_bound(arr.begin(), arr.end(), make_pair(x,y));
+
+    // Index of lower_bound
+    int li = l - arr.begin();
+
+    // First pair > {x,y}
+    auto r = upper_bound(arr.begin(), arr.end(), make_pair(x,y));
+
+    // Index of upper_bound
+    int ri = r - arr.begin();	
+
+	// Checks whether {x,y} exists in the vector
+    bool found = binary_search(arr.begin(), arr.end(), make_pair(x,y));
+}
