@@ -33,3 +33,11 @@ if(it == v.end()) {
 
 set<pair<int, int>> st;
 auto it = st.upper_bound({x, y}); // O(log N)
+
+
+
+///
+
+
+ auto it=lower_bound(arr[p].begin(),arr[p].end(),y);
+int idx = distance(arr[p].begin(), it);

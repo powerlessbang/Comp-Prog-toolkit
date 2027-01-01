@@ -6,3 +6,16 @@ reverse(arr.begin() + l, arr.begin() + r + 1);
         cout<<1<<" "<<1<<kk;
         return;
     }
+
+
+
+////
+This sorts:
+1. By first in ascending order.
+2. If first is equal, by second in ascending order.
+
+sort(arr.begin(), arr.end(), [](auto a, auto b) {
+    if (a.first != b.first)
+        return a.first < b.first;
+    return a.second < b.second;
+});

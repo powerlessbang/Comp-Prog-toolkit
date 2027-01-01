@@ -1,0 +1,69 @@
+This finds the first pair satisfying lexicographically:
+- first >= x
+- If first == x, then second >= y.
+Note: arr must be sorted using the same ordering.
+
+
+auto it = lower_bound(arr.begin(), arr.end(), make_pair(x, y),
+    [](auto a, auto b) {
+        if (a.first != b.first)
+            return a.first < b.first;
+        return a.second < b.second;
+    });
+
+
+
+
+auto it = upper_bound(arr.begin(), arr.end(), make_pair(x, y),
+    [](auto a, auto b) {
+        if (a.first != b.first)
+            return a.first < b.first;
+        return a.second < b.second;
+    });
+
+int idx = distance(arr.begin(), it);
+
+////////
+auto it = lower_bound(arr.begin(), arr.end(), vector<int>{p,y},
+    [](auto a, auto b) {
+        if (a[0] != b[0])
+            return a[0] < b[0];
+        return a[1] < b[1];
+    });
+
+int idx = distance(arr.begin(), it);
+
+
+
+
+
+
+///////////////////////////
+
+You need to calculate the position within the same prefecture.
+find pos of arr[i][0]
+
+1. Find the target element
+
+auto it = lower_bound(arr.begin(), arr.end(), vector<int>{p, y},
+    [](auto a, auto b) {
+        if (a[0] != b[0])
+            return a[0] < b[0];
+        return a[1] < b[1];
+    });
+
+
+2. Find the beginning of its group
+
+auto first = lower_bound(arr.begin(), arr.end(), vector<int>{p, 0},
+    [](auto a, auto b) {
+        if (a[0] != b[0])
+            return a[0] < b[0];
+        return a[1] < b[1];
+    });
+
+int idx = distance(first, it) + 1;
+
+
+
+/////////////////

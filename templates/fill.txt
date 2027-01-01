@@ -1,0 +1,2 @@
+ cout << setw(6) << setfill('0') << p;
+        cout << setw(6) << setfill('0') << idx;
