@@ -1,5 +1,5 @@
 #include<bits/stdc++.h>
-void dfs1(int vertex, vector<vector<pair<int,int>>> &adj){
+void dfs(int vertex, vector<vector<pair<int,int>>> &adj){
 
     // 1. Take action on vertex after entering the vertex
     vis[vertex] = true;
@@ -35,6 +35,66 @@ void dfs(int node, vector<vector<int>>& adj, vector<bool>& vis){
             if(!vis[x]){
                 vis[x] = true;
                 st.push(x);
+            }
+        }
+    }
+}
+///////////////////////////////////////
+
+int dx[] = {-1, 1, 0, 0};
+int dy[] = {0, 0, -1, 1};
+
+void dfs(int x, int y, vector<vector<int>>& adj,
+         vector<vector<bool>>& vis, int n, int m) {
+
+    stack<pair<int,int>> st;
+    st.push({x, y});
+    vis[x][y] = true;
+
+    while (!st.empty()) {
+        auto [r, c] = st.top();
+        st.pop();
+
+        for (int i = 0; i < 4; i++) {
+            int nr = r + dx[i];
+            int nc = c + dy[i];
+
+            if (nr >= 0 && nr < n && nc >= 0 && nc < m &&
+                adj[nr][nc] == 1 && !vis[nr][nc]) {
+
+                vis[nr][nc] = true;
+                st.push({nr, nc});
+            }
+        }
+    }
+}
+
+////////////////////
+
+
+int dx[] = {-1, 1, 0, 0, -1, -1, 1, 1};
+int dy[] = {0, 0, -1, 1, -1, 1, -1, 1};
+
+void dfs(int x, int y, vector<vector<int>>& adj,
+         vector<vector<bool>>& vis, int n, int m) {
+
+    stack<pair<int,int>> st;
+    st.push({x, y});
+    vis[x][y] = true;
+
+    while (!st.empty()) {
+        auto [r, c] = st.top();
+        st.pop();
+
+        for (int i = 0; i < 8; i++) {
+            int nr = r + dx[i];
+            int nc = c + dy[i];
+
+            if (nr >= 0 && nr < n && nc >= 0 && nc < m &&
+                adj[nr][nc] == 1 && !vis[nr][nc]) {
+
+                vis[nr][nc] = true;
+                st.push({nr, nc});
             }
         }
     }
